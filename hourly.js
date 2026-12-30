@@ -61,7 +61,7 @@ const total = (key) => {
 };
 const news = Object.keys(fetched).map((id) => [SOURCES[id][0], fetched[id]]);
 const line = "Dashboard updated: " + news.reduce((sum, [, f]) => sum + f.new, 0) + " new posts (" + news.map(([name, f]) => f.unavailable ? name + " unavailable" : f.new + " " + name).join(", ")
-  + "); the page now has " + total("built") + " builds, " + total("bugs") + " bugs, " + total("good") + " good, " + total("bad") + " critical opinions and " + total("everything") + " posts under Everything: " + url
+  + "); the page now has " + total("built") + " builds, " + total("bugs") + " bugs/requests, " + total("good") + " good, " + total("bad") + " critical opinions and " + total("everything") + " posts under Everything: " + url
   + (unsorted ? " (" + unsorted + " posts not sorted yet)" : "");
 await tools.write({ path: dir + "/last-counts.json", content: JSON.stringify({ built: page.built, bugs: page.bugs, good: page.good, bad: page.bad, everything: page.everything }) });
 return { line, fetched, sorted, skipped, unsorted, translated, untranslated, published };

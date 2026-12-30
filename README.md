@@ -1,7 +1,7 @@
 # Pi Roam feedback
 
 A session of [Pi Roam](https://pi.dev/roam) that watches what people say about a project. Every hour its agent collects
-new posts from X, Discord, Reddit and Hacker News, sorts them into builds, bugs, good and critical opinions, translates
+new posts from X, Discord, Reddit and Hacker News, sorts them into builds, bugs and requests, good and critical opinions, translates
 what isn't English, and publishes a page. Once a day it can send a short report to a chat.
 
 This is the setup we run for Pi Roam itself, with our settings moved into a config file. It isn't a plugin: it is a
@@ -25,7 +25,7 @@ schedule (hourly) ─> agent runs hourly.js in Code Mode
 orders. The scripts do the work and return only counts and fixed words, errors included. Two models do see the posts,
 and neither can do anything with them:
 
-- A decision model picks one label for each post: something built, a bug, a good or a critical opinion, or none of these.
+- A decision model picks one label for each post: something built, a bug, a request, a good or a critical opinion, or none of these.
   Nothing else of its answer is used.
 - A subagent with no tools at all (`tools: []`) translates. Its answer is matched by post id and shown as plain text.
 
@@ -81,10 +81,10 @@ sentence matters: an agent only hands off when a person asks for it.
 The labels and their meanings are in `questions.js`, the page's look is in `template.html`.
 
 Expect to tune `questions.js`: our first version called feature requests, how-to questions and news recaps critical, and
-fewer than half of its critical labels were right. What helped was giving those their own labels, which are then left out,
+fewer than half of its critical labels were right. What helped was giving each of those its own label,
 and leaving out critical answers the model is unsure of. Label a few hundred posts yourself and compare.
 
-To correct a label by hand: `node label.mjs <post id> <built|bug|good|bad|none>`. Ids of Discord, Reddit and Hacker News
+To correct a label by hand: `node label.mjs <post id> <built|bug|request|good|bad|none>`. Ids of Discord, Reddit and Hacker News
 posts start with `d`, `rp` or `rc`, and `h`. To collect one X post the search missed: `node x.mjs --post <id>`.
 
 ## Before you publish the page

@@ -12,7 +12,7 @@ export const SOURCES = { x: "X", discord: "Discord", reddit: "Reddit", hn: "Hack
 export const sourceOf = (p) => p.source ?? "x";
 /** The makers, by their names on X, Hacker News and Reddit: their posts are not shown. */
 const TEAM = new Set((config.team ?? []).map((n) => n.toLowerCase()));
-export const KINDS = ["built", "bug", "good", "bad", "none"];
+export const KINDS = ["built", "bug", "request", "good", "bad", "none"];
 export function posts() {
   const all = new Map();
   mkdirSync(join(dir, "posts"), { recursive: true });

@@ -80,7 +80,7 @@ body[data-tab="everything"] .columns { display: none; }
   main { padding: 24px 16px 48px; }
   .columns { display: block; margin-top: 12px; }
   h2 { display: none; }
-  #built .head, #bugs .head { display: none; }
+  #built .head { display: none; }
   .head { border: 0; }
   .narrow { display: inline; }
   .wide { display: none; }
@@ -92,12 +92,12 @@ body[data-tab="everything"] .columns { display: none; }
 </head>
 <body data-tab="built">
 <main>
-<div class="top"><h1>What people say about {{name}}</h1><p>From {{sources}}: what people build with <a href="{{homepage}}">{{name}}</a>, what breaks, and what they think of it. Checked every hour, sorted by a model, newest first.{{latest}}</p></div>
+<div class="top"><h1>What people say about {{name}}</h1><p>From {{sources}}: what people build with <a href="{{homepage}}">{{name}}</a>, what breaks, what they wish for, and what they think of it. Checked every hour, sorted by a model, newest first.{{latest}}</p></div>
 <div class="sources" role="group" aria-label="Sources">{{toggles}}</div>
-<div class="tabs"><button class="wide" data-tab="built" aria-pressed="true">Built, bugs and opinions</button><button class="narrow" data-tab="built" aria-pressed="true">Built <span data-count="built">{{nBuilt}}</span></button><button class="narrow" data-tab="bugs" aria-pressed="false">Bugs <span data-count="bug">{{nBugs}}</span></button><button class="narrow" data-tab="opinions" aria-pressed="false">Opinions <span data-count="good bad">{{nOpinions}}</span></button><button data-tab="everything" aria-pressed="false">Everything <span data-count="everything">{{nEverything}}</span></button></div>
+<div class="tabs"><button class="wide" data-tab="built" aria-pressed="true">Built, bugs/requests and opinions</button><button class="narrow" data-tab="built" aria-pressed="true">Built <span data-count="built">{{nBuilt}}</span></button><button class="narrow" data-tab="bugs" aria-pressed="false">Bugs/requests <span data-count="bug request">{{nBugs}}</span></button><button class="narrow" data-tab="opinions" aria-pressed="false">Opinions <span data-count="good bad">{{nOpinions}}</span></button><button data-tab="everything" aria-pressed="false">Everything <span data-count="everything">{{nEverything}}</span></button></div>
 <div class="columns">
 <section id="built"><div class="head"><h2>Built <span data-count="built">{{nBuilt}}</span></h2></div><div class="list">{{built}}</div></section>
-<section id="bugs"><div class="head"><h2>Bugs <span data-count="bug">{{nBugs}}</span></h2></div><div class="list">{{bugs}}</div></section>
+<section id="bugs"><div class="head"><h2>Bugs/requests <span data-count="bug request">{{nBugs}}</span></h2><div class="filter"><button data-only="" aria-pressed="true">All</button><button data-only="bug" aria-pressed="false">Bugs <span data-count="bug">{{nBug}}</span></button><button data-only="request" aria-pressed="false">Requests <span data-count="request">{{nRequest}}</span></button></div></div><div class="list">{{bugs}}</div></section>
 <section id="opinions"><div class="head"><h2>Opinions <span data-count="good bad">{{nOpinions}}</span></h2><div class="filter"><button data-only="" aria-pressed="true">All</button><button data-only="good" aria-pressed="false">Good <span data-count="good">{{nGood}}</span></button><button data-only="bad" aria-pressed="false">Critical <span data-count="bad">{{nBad}}</span></button></div></div><div class="chart" hidden></div><div class="list">{{opinions}}</div></section>
 </div>
 <div id="everything"><div class="filter"><button data-all="" aria-pressed="true">All <span data-count="everything">{{nEverything}}</span></button><button data-all="none" aria-pressed="false">Left out <span data-count="none">{{nLeftOut}}</span></button></div><div class="list"></div></div>
@@ -210,7 +210,7 @@ for (const b of tabs) b.onclick = () => {
 };
 
 // The Everything list: its data comes with the first look, its entries a page at a time. All text is set as text.
-const WORDS = { built: "Built", bug: "Bug", good: "Good", bad: "Critical", none: "Left out", team: "Team", repeat: "Repeat" };
+const WORDS = { built: "Built", bug: "Bug", request: "Request", good: "Good", bad: "Critical", none: "Left out", team: "Team", repeat: "Repeat" };
 const dayOf = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" });
 let opened = false;
 function openEverything() {

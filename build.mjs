@@ -26,7 +26,7 @@ function card({ kind, en, p }) {
   const body = english === "" ? folded(original)
     : folded(english) + '<details class="original"><summary><span class="more">Translated, show original</span></summary>' + esc(original) + "</details>";
   const links = outside(p).slice(0, 3).map((u) => link(u) && '<a rel="nofollow ugc" href="' + link(u) + '">' + esc(short(u)) + "</a>").filter(Boolean).join(" ");
-  const tone = kind === "good" ? '<span class="tone good">Good</span>' : kind === "bad" ? '<span class="tone bad">Critical</span>' : "";
+  const tone = kind === "good" ? '<span class="tone good">Good</span>' : kind === "bad" ? '<span class="tone bad">Critical</span>' : kind === "bug" ? '<span class="tone">Bug</span>' : kind === "request" ? '<span class="tone">Request</span>' : "";
   const source = sourceOf(p), profile = { x: "https://x.com/", reddit: "https://www.reddit.com/user/", hn: "https://news.ycombinator.com/user?id=" }[source];
   const name = source === "x" ? "@" + p.author.username : p.author.name;
   const who = (profile ? '<a href="' + profile + encodeURIComponent(p.author.username) + '">' + esc(name) + "</a>" : "<span>" + esc(name) + "</span>")
@@ -61,8 +61,8 @@ const toggles = Object.entries(SOURCES).filter(([s]) => counts.everything?.[s]).
 const watched = Object.entries(SOURCES).filter(([s]) => config.sources[s]).map(([, name]) => name);
 const values = {
   name: esc(config.name), homepage: link(config.homepage), sources: new Intl.ListFormat("en-GB").format(watched), toggles, counts: JSON.stringify(counts), latest: rows.length ? ' Latest: <time datetime="' + esc(rows[0].p.at) + '">' + esc(rows[0].p.at) + "</time>." : "",
-  built: list(["built"]), bugs: list(["bug"]), opinions: list(["good", "bad"]),
-  nBuilt: n("built"), nBugs: n("bug"), nOpinions: n("good", "bad"), nGood: n("good"), nBad: n("bad"),
+  built: list(["built"]), bugs: list(["bug", "request"]), opinions: list(["good", "bad"]),
+  nBuilt: n("built"), nBugs: n("bug", "request"), nBug: n("bug"), nRequest: n("request"), nOpinions: n("good", "bad"), nGood: n("good"), nBad: n("bad"),
   nEverything: everything.length, nLeftOut: everything.filter((e) => e.kind === "none").length,
 };
 // All at once, so that braces in a post are never filled in.
@@ -79,4 +79,4 @@ for (const [name, text] of [["index.html", html], ["everything.js", data]]) {
   writeFileSync(file, text);
   changed = true;
 }
-console.log(JSON.stringify({ changed, everything: everything.length, built: n("built"), bugs: n("bug"), good: n("good"), bad: n("bad"), bytes: Buffer.byteLength(html) }));
+console.log(JSON.stringify({ changed, everything: everything.length, built: n("built"), bugs: n("bug", "request"), good: n("good"), bad: n("bad"), bytes: Buffer.byteLength(html) }));
