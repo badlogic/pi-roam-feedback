@@ -1,0 +1,13 @@
+# Yours: settings, keys, and what strangers wrote.
+config.json
+x.env
+posts/
+pending/
+page/
+items.json
+answers.json
+translations.json
+last-counts.json
+*-state.json
+unpublished
+*.tmp

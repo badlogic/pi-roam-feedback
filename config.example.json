@@ -1,0 +1,17 @@
+{
+  "name": "Pi Roam",
+  "what": "an open-source workspace where people and AI agents build apps and plugins",
+  "homepage": "https://pi.dev/roam",
+  "since": "2026-12-20T00:00:00Z",
+  "team": ["badlogicgames", "badlogic", "pidotdev", "earendilworks"],
+  "sources": {
+    "hn": { "query": "\"pi roam\"", "titles": "\\bpi[ -]?roam\\b", "where": "a Hacker News discussion, often about Pi Roam" },
+    "x": { "query": "\"pi roam\" -is:retweet" },
+    "reddit": { "subreddit": "PiCodingAgent", "proxy": "", "where": "the subreddit of Pi, a coding agent, whose makers also make Pi Roam" },
+    "discord": { "channels": { "<channel id>": "general" }, "team": ["<user id>"], "where": "the Discord server of Pi Roam" }
+  },
+  "classifier": { "provider": "<provider id>", "model": "<classifier model>" },
+  "translator": { "provider": "<provider id>", "model": "<model>", "thinking": "low" },
+  "publish": { "folder": "/var/www/html/feedback", "url": "https://example.com/feedback/" },
+  "report": { "session": "<session id>" }
+}
