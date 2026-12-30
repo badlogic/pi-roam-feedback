@@ -25,8 +25,8 @@ schedule (hourly) ─> agent runs hourly.js in Code Mode
 orders. The scripts do the work and return only counts and fixed words, errors included. Two models do see the posts,
 and neither can do anything with them:
 
-- A decision model picks one of five labels (`built`, `bug`, `good`, `bad`, `none`) for each post. Nothing else of its
-  answer is used.
+- A decision model picks one label for each post: something built, a bug, a good or a critical opinion, or none of these.
+  Nothing else of its answer is used.
 - A subagent with no tools at all (`tools: []`) translates. Its answer is matched by post id and shown as plain text.
 
 The page escapes every post and has a Content-Security-Policy that runs only its own script.
@@ -78,7 +78,11 @@ sentence matters: an agent only hands off when a person asks for it.
 | `publish` | a folder your web server serves, on the same machine, and its address; leave it out to keep the page in `page/` |
 | `report` | the session that gets the daily report, one whose answers go to a chat; leave it out for none |
 
-The five labels and their meanings are in `hourly.js`, the page's look is in `template.html`.
+The labels and their meanings are in `questions.js`, the page's look is in `template.html`.
+
+Expect to tune `questions.js`: our first version called feature requests, how-to questions and news recaps critical, and
+fewer than half of its critical labels were right. What helped was giving those their own labels, which are then left out,
+and leaving out critical answers the model is unsure of. Label a few hundred posts yourself and compare.
 
 To correct a label by hand: `node label.mjs <post id> <built|bug|good|bad|none>`. Ids of Discord, Reddit and Hacker News
 posts start with `d`, `rp` or `rc`, and `h`. To collect one X post the search missed: `node x.mjs --post <id>`.

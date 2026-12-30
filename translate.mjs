@@ -24,7 +24,7 @@ if (process.argv[2] === "apply") {
   console.log(n);
 } else {
   const since = Date.now() - 30 * 86_400_000;
-  const rows = [...all.values()].filter((p) => sorted[p.id] && !sorted[p.id].en && p.author && Date.parse(p.at) > since && !byTeam(p) && foreign(p) && clean(p.text) !== "").map((p) => ({ id: p.id, text: clean(p.text).slice(0, 3000) }));
+  const rows = [...all.values()].filter((p) => sorted[p.id] && !sorted[p.id].en && p.author && Date.parse(p.at) > since && !byTeam(p) && foreign(p) && clean(p.text) !== "").map((p) => ({ id: p.id, text: clean(p.text).slice(0, 3000).toWellFormed() }));
   rmSync(join(dir, "pending"), { recursive: true, force: true });
   mkdirSync(join(dir, "pending"));
   let n = 0;

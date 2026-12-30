@@ -28,6 +28,11 @@ export const clean = (s) => (s ?? "").replace(/&(amp|lt|gt|quot|#39);/g, (e) => 
 export const byTeam = (p) => p.author.team === true || (p.source !== "discord" && TEAM.has(p.author.username.toLowerCase()));
 export const outside = (p) => [...new Set(p.links)].filter((l) => /^https?:/.test(l) && !/^https?:\/\/(www\.)?(x|twitter)\.com\//.test(l));
 
+/** The first `n` characters, whole ones only: the model's API refuses half an emoji. */
+const cut = (s, n) => s.slice(0, n).toWellFormed();
+/** A post as the decision model gets it. */
+export const forModel = (p) => ({ id: p.id, from: sourceOf(p), post: { ...(p.before ? { before: p.before.map((b) => b.toWellFormed()) } : {}), text: cut(clean(p.text), 1500), media: p.media.map((m) => m.type), links: outside(p).slice(0, 3), about: p.refers.map((r) => r.type + ": " + cut(clean(r.text), 250)) } });
+
 /** The sorted posts since `since` as they are shown and counted, the newest first: `{ kind, p }`, repeats left out. */
 export function shown(all, sorted, since) {
   const seen = new Set(), drop = new Set(), last = new Map(), threads = new Set();

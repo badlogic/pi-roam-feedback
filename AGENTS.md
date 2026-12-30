@@ -23,7 +23,7 @@ test with counts or with posts you made up. If a post must be looked at, a perso
    `pi__providers__model_provider__models({})` for `translator` (a small, cheap model does).
 3. For X the person puts the key into `x.env` themselves (`x.env.example`), never into the chat.
 4. Run `hourly.js` once (below) and show the person the page's address. They look at it and say what is sorted wrongly; the
-   labels' meanings are in `hourly.js`.
+   labels' meanings are in `questions.js`.
 5. When they are content, run `setup.js` once the same way: it makes the schedules.
 
 ## Running a script
